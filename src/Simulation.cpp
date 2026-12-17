@@ -157,19 +157,11 @@ const char* UPDATE_SHADER = R"GLSL(
 layout(local_size_x = 256) in;
 
 
-// -------------------------------------------------------------
-// PARTICLE STRUCTURE
-// -------------------------------------------------------------
-
 struct Particle {
     vec4 positionVelocity;
     uvec4 metadata;
 };
 
-
-// -------------------------------------------------------------
-// GPU BUFFERS
-// -------------------------------------------------------------
 
 layout(std430, binding = 0) readonly buffer ParticleInput {
     Particle inputParticles[];
@@ -191,11 +183,6 @@ layout(std430, binding = 4) readonly buffer InteractionRules {
     float interactionRules[];
 };
 
-
-// -------------------------------------------------------------
-// UNIFORMS
-// -------------------------------------------------------------
-
 uniform uint uParticleCount;
 
 uniform uint uGridSizeX;
@@ -210,19 +197,12 @@ uniform float uForceStrength;
 uniform float uDt;
 uniform float uFrictionFactor;
 
-
-// -------------------------------------------------------------
-// PARTICLE LIFE INTERACTION FUNCTION
-// -------------------------------------------------------------
-//
 // normalizedDistance is distance / interactionRadius.
 //
 // The short-range region is universally repulsive.
 //
 // Beyond that region, the species interaction coefficient
 // determines attraction or repulsion.
-//
-// =============================================================
 
 float calculateForce(
     float normalizedDistance,
