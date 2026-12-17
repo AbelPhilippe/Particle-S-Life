@@ -633,17 +633,4 @@ See the [LICENSE](LICENSE) file for details.
 
 Third-party dependencies retain their respective licenses.
 
----
-
-<div align="center">
-
-### Particle-S-Life
-
-**Artificial Life · GPU Computing · Emergent Dynamics**
-
-![C++20](https://img.shields.io/badge/C%2B%2B20-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![OpenGL 4.3](https://img.shields.io/badge/OpenGL_4.3-5586A4?style=flat-square&logo=opengl&logoColor=white)
-![GPU Simulation](https://img.shields.io/badge/GPU-Simulation-7C3AED?style=flat-square)
-![MIT](https://img.shields.io/badge/MIT-License-16A34A?style=flat-square)
-
-</div>
+--- 
