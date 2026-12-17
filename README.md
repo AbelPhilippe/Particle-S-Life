@@ -17,8 +17,7 @@ self-organization, metabolism, and artificial life.**
 ![GLFW](https://img.shields.io/badge/GLFW-3.4-2C7A7B?style=for-the-badge)
 ![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-Interface-4B5563?style=for-the-badge)
 ![GPU Compute](https://img.shields.io/badge/GPU-Compute_Shaders-76B900?style=for-the-badge&logo=opengl&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge)
-
+![License](https://img.shields.io/badge/License-Apache_2.0-16A34A?style=for-the-badge)
 <br>
 
 ![Domain](https://img.shields.io/badge/Domain-Artificial_Life-7C3AED?style=flat-square)
