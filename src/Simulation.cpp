@@ -247,21 +247,12 @@ float calculateForce(
 }
 
 
-// =============================================================
-// MAIN COMPUTE KERNEL
-// =============================================================
-
 void main() {
     uint index = gl_GlobalInvocationID.x;
 
     if (index >= uParticleCount) {
         return;
     }
-
-
-    // ---------------------------------------------------------
-    // CURRENT PARTICLE
-    // ---------------------------------------------------------
 
     Particle particle = inputParticles[index];
 
@@ -273,11 +264,6 @@ void main() {
 
     uint ownType =
         particle.metadata.x;
-
-
-    // ---------------------------------------------------------
-    // FIND CURRENT GRID CELL
-    // ---------------------------------------------------------
 
     ivec2 centerCell = ivec2(
         floor(
@@ -308,18 +294,11 @@ void main() {
 
     vec2 totalAcceleration = vec2(0.0);
 
-
-    // ---------------------------------------------------------
-    // SEARCH NEIGHBORING CELLS
-    // ---------------------------------------------------------
-    //
     // The spatial grid is configured so that a 3x3
     // neighborhood covers the interaction radius.
     //
     // When a dimension has exactly three cells, these
     // offsets visit all its cells without duplication.
-    //
-    // ---------------------------------------------------------
 
     for (int offsetY = -1; offsetY <= 1; ++offsetY) {
         for (int offsetX = -1; offsetX <= 1; ++offsetX) {
@@ -329,11 +308,6 @@ void main() {
                     offsetX,
                     offsetY
                 );
-
-
-            // -------------------------------------------------
-            // PERIODIC GRID BOUNDARIES
-            // -------------------------------------------------
 
             neighborCell.x = (
                 neighborCell.x + int(uGridSizeX)
@@ -347,11 +321,6 @@ void main() {
             uint cellIndex =
                 uint(neighborCell.x)
                 + uint(neighborCell.y) * uGridSizeX;
-
-
-            // -------------------------------------------------
-            // TRAVERSE CELL LINKED LIST
-            // -------------------------------------------------
 
             uint otherIndex = heads[cellIndex];
 
@@ -368,11 +337,6 @@ void main() {
                     uint otherType =
                         other.metadata.x;
 
-
-                    // -----------------------------------------
-                    // MINIMUM-IMAGE DISPLACEMENT
-                    // -----------------------------------------
-
                     vec2 displacement =
                         other.positionVelocity.xy - position;
 
@@ -380,26 +344,16 @@ void main() {
                     displacement -= round(displacement);
 
 
-                    // -----------------------------------------
-                    // RECTANGULAR DOMAIN METRIC
-                    // -----------------------------------------
-                    //
                     // The X coordinate is scaled by the
                     // framebuffer aspect ratio.
                     //
                     // This keeps the interaction radius
                     // physically consistent on screen.
-                    //
-                    // -----------------------------------------
+
 
                     displacement.x *= uAspect;
 
                     float distance = length(displacement);
-
-
-                    // -----------------------------------------
-                    // INTERACTION RANGE
-                    // -----------------------------------------
 
                     if (
                         distance > 1.0e-7
@@ -409,19 +363,12 @@ void main() {
                         float normalizedDistance =
                             distance / uInteractionRadius;
 
-
-                        // -------------------------------------
-                        // DIRECTIONAL SPECIES RULE
-                        // -------------------------------------
-                        //
                         // Rule A(i,j):
                         // interaction felt by species i
                         // because of species j.
                         //
                         // This matrix is not necessarily
                         // symmetric.
-                        //
-                        // -------------------------------------
 
                         uint ruleIndex =
                             ownType * 8u + otherType;
@@ -429,10 +376,6 @@ void main() {
                         float attraction =
                             interactionRules[ruleIndex];
 
-
-                        // -------------------------------------
-                        // RADIAL FORCE
-                        // -------------------------------------
 
                         float force = calculateForce(
                             normalizedDistance,
@@ -453,24 +396,15 @@ void main() {
     }
 
 
-    // ---------------------------------------------------------
-    // FRICTION
-    // ---------------------------------------------------------
-    //
     // Exponential friction:
     //
     //   v(t + dt) = v(t) * 2^(-dt / halfLife)
     //
     // This makes friction independent of frame rate.
-    //
-    // ---------------------------------------------------------
+
 
     velocity *= uFrictionFactor;
 
-
-    // ---------------------------------------------------------
-    // FORCE INTEGRATION
-    // ---------------------------------------------------------
 
     velocity += totalAcceleration
         * (
@@ -479,16 +413,11 @@ void main() {
             * uDt
         );
 
-
-    // ---------------------------------------------------------
-    // POSITION INTEGRATION
-    // ---------------------------------------------------------
     //
     // Velocity is represented in physical domain units.
     // X must therefore be divided by the aspect ratio
     // when converted back to normalized coordinates.
-    //
-    // ---------------------------------------------------------
+
 
     position.x +=
         velocity.x * uDt / uAspect;
@@ -497,16 +426,8 @@ void main() {
         velocity.y * uDt;
 
 
-    // ---------------------------------------------------------
-    // PERIODIC POSITION
-    // ---------------------------------------------------------
-
     position = fract(position);
-
-
-    // ---------------------------------------------------------
-    // WRITE OUTPUT PARTICLE
-    // ---------------------------------------------------------
+    
 
     Particle result;
 

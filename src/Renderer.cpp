@@ -25,11 +25,6 @@ uniform float uParticleSize;
 flat out uint vType;
 
 void main() {
-
-    // ---------------------------------------------------------
-    // PERIODIC INTERPOLATION
-    // ---------------------------------------------------------
-
     vec2 displacement =
         aPosition - aPreviousPosition;
 
@@ -55,20 +50,6 @@ void main() {
 
     // Keep the position inside [0, 1).
     interpolatedPosition = fract(interpolatedPosition);
-
-
-    // ---------------------------------------------------------
-    // FULL FRAMEBUFFER MAPPING
-    // ---------------------------------------------------------
-    //
-    // There is deliberately no aspect-ratio correction here.
-    //
-    // The simulation domain fills the entire window.
-    // The aspect ratio is already handled by the physics
-    // simulation when evaluating particle distances.
-    //
-    // ---------------------------------------------------------
-
     vec2 clipPosition =
         interpolatedPosition * 2.0 - 1.0;
 
@@ -77,11 +58,6 @@ void main() {
         0.0,
         1.0
     );
-
-
-    // ---------------------------------------------------------
-    // PARTICLE SIZE
-    // ---------------------------------------------------------
 
     gl_PointSize = uParticleSize;
 
@@ -101,10 +77,6 @@ out vec4 FragColor;
 
 void main() {
 
-    // ---------------------------------------------------------
-    // CIRCULAR PARTICLE SHAPE
-    // ---------------------------------------------------------
-
     vec2 point =
         gl_PointCoord * 2.0 - 1.0;
 
@@ -114,30 +86,15 @@ void main() {
         discard;
     }
 
-
-    // ---------------------------------------------------------
-    // SOFT EDGE
-    // ---------------------------------------------------------
-
     float alpha = 1.0 - smoothstep(
         0.68,
         1.0,
         radius
     );
 
-
-    // ---------------------------------------------------------
-    // SPECIES COLOR
-    // ---------------------------------------------------------
-
     uint type = min(vType, 7u);
 
     vec4 color = uColors[type];
-
-
-    // ---------------------------------------------------------
-    // FINAL COLOR
-    // ---------------------------------------------------------
 
     FragColor = vec4(
         color.rgb,
@@ -571,11 +528,6 @@ void Renderer::draw(
         )
     );
 
-
-    // ---------------------------------------------------------
-    // PARTICLE DRAW
-    // ---------------------------------------------------------
-
     glEnable(GL_BLEND);
 
     glBlendEquation(GL_FUNC_ADD);
@@ -593,11 +545,6 @@ void Renderer::draw(
             simulation.particleCount()
         )
     );
-
-
-    // ---------------------------------------------------------
-    // CLEANUP GPU STATE
-    // ---------------------------------------------------------
 
     glBindVertexArray(0);
 
