@@ -627,7 +627,7 @@ Biophysical Journal, 40(3), 209–219.
 
 ## License
 
-This project is distributed under the **MIT License**.
+This project is distributed under the **APACHE-2.0 LICENSE**.
 
 See the [LICENSE](LICENSE) file for details.
 
